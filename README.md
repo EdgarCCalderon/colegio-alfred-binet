@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Colegio Alfred Binet — Sitio Web Informativo
 
-## Getting Started
+Sitio web informativo multipágina para **Colegio Alfred Binet** (Villahermosa, Tabasco), desarrollado con Next.js (App Router), React, TypeScript y Tailwind CSS.
 
-First, run the development server:
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+*(En Windows PowerShell con política de scripts restringida, usa `npm.cmd run dev`.)*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura principal
 
-## Learn More
+- `src/data/colegio.ts` — Datos institucionales, WhatsApp, dirección, redes sociales, filosofía, slides del Hero y fotos de Misión.
+- `src/data/oferta.ts` — Niveles (Maternal, Preescolar, Primaria), campos de la Nueva Escuela Mexicana, materias complementarias y servicios opcionales.
+- `src/data/costos.ts` — Ciclo escolar, cuotas por nivel, uniformes, documentos requeridos, formas de pago y pasos de admisión.
+- `src/components/` — `Navbar`, `Footer`, `WhatsAppButton`, `ImagePlaceholder`, `HeroCarousel`, `MissionShowcase`, `OfferShowcase`, `SectionHeader`, `PageBanner`.
+- `public/images/` — Coloca aquí `logo-alfred-binet.png` y las fotografías oficiales del colegio.
 
-To learn more about Next.js, take a look at the following resources:
+## Despliegue rápido para revisión en equipo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Conecta este repositorio a [Vercel](https://vercel.com/new) para generar automáticamente un enlace público de vista previa en cada `git push` a `main`.

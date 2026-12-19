@@ -189,7 +189,7 @@ export const MISION_FOTOS = {
     src: "",
     alt: "Convivencia escolar en Colegio Alfred Binet",
     label: "Foto Misión · Comunidad y actividades",
-    recommendedSize: "720 × 960 px",
+    recommendedSize: "750 × 1000 px",
     accentColor: "orange" as BrandColor,
   },
 } as const;

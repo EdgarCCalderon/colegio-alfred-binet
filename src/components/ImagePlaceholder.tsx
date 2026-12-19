@@ -85,19 +85,19 @@ export function ImagePlaceholder({
         borderColor: `${accentHex}55`,
         backgroundColor: `${accentHex}0A`,
       }}
-      className={`relative flex w-full flex-col items-center justify-center overflow-hidden border-2 border-dashed p-6 text-center transition-colors ${roundedClassName} ${aspectClass} ${className}`}
+      className={`relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden border-2 border-dashed p-4 text-center transition-colors sm:gap-2.5 sm:p-6 ${roundedClassName} ${aspectClass} ${className}`}
     >
       <div
         style={{
           backgroundColor: `${accentHex}1A`,
           color: accentHex,
         }}
-        className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-xs"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs sm:h-12 sm:w-12 sm:rounded-2xl"
       >
-        <Camera className="h-6 w-6" aria-hidden="true" />
+        <Camera className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
       </div>
 
-      <p className="mt-3.5 font-heading text-sm font-bold text-navy sm:text-base">
+      <p className="max-w-[92%] font-heading text-xs font-bold leading-snug text-navy sm:text-sm md:text-base">
         {label}
       </p>
 
@@ -106,13 +106,13 @@ export function ImagePlaceholder({
           color: accentHex,
           borderColor: `${accentHex}33`,
         }}
-        className="mt-2 inline-flex items-center rounded-full border bg-white/90 px-3 py-1 text-xs font-semibold shadow-2xs"
+        className="inline-flex items-center rounded-full border bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold shadow-2xs sm:px-3 sm:py-1 sm:text-xs"
       >
-        Medida sugerida: {recommendedSize}
+        {recommendedSize}
       </span>
 
-      <p className="mt-2 text-[11px] font-medium text-slate-500">
-        Espacio listo para fotografía · /public/images/
+      <p className="hidden text-[11px] font-medium text-slate-500 sm:block">
+        /public/images/
       </p>
     </div>
   );

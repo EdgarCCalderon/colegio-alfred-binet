@@ -18,61 +18,59 @@ export function MissionShowcase() {
       className="bg-white py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        {/* Columna izquierda: Collage escalonado de 2 fotos + tarjeta destacada azul superpuesta */}
-        <div className="relative lg:col-span-6">
-          <div className="relative mx-auto max-w-xl lg:max-w-none">
-            <div className="grid grid-cols-12 items-start">
-              {/* Foto secundaria (izquierda, desplazada hacia abajo) */}
-              <div className="col-start-1 col-span-6 row-start-1 mt-20 sm:mt-28">
-                <div className="rounded-2xl bg-white shadow-[0_14px_34px_rgba(21,36,65,0.10)]">
-                  <ImagePlaceholder
-                    src={MISION_FOTOS.secundaria.src}
-                    alt={MISION_FOTOS.secundaria.alt}
-                    aspectRatio="portrait"
-                    label={MISION_FOTOS.secundaria.label}
-                    recommendedSize={MISION_FOTOS.secundaria.recommendedSize}
-                    accentColor={MISION_FOTOS.secundaria.accentColor}
-                  />
-                </div>
+        {/* Columna izquierda: Collage escalonado proporcional + tarjeta azul superpuesta */}
+        <div className="lg:col-span-6">
+          <div className="relative mx-auto w-full max-w-[540px] lg:max-w-none">
+            {/* Foto principal (arriba a la derecha, protagonista) */}
+            <div className="relative z-10 ml-auto w-[64%] sm:w-[62%]">
+              <div className="rounded-2xl bg-white p-2 shadow-[0_20px_44px_rgba(21,36,65,0.14)] ring-1 ring-slate-100">
+                <ImagePlaceholder
+                  src={MISION_FOTOS.principal.src}
+                  alt={MISION_FOTOS.principal.alt}
+                  aspectRatio="square"
+                  label={MISION_FOTOS.principal.label}
+                  recommendedSize={MISION_FOTOS.principal.recommendedSize}
+                  accentColor={MISION_FOTOS.principal.accentColor}
+                />
               </div>
+            </div>
 
-              {/* Foto principal (arriba a la derecha, superpuesta con marco blanco limpio) */}
-              <div className="relative z-10 col-start-6 col-span-7 row-start-1">
-                <div className="rounded-2xl bg-white p-2 shadow-[0_20px_44px_rgba(21,36,65,0.14)] ring-1 ring-slate-100">
-                  <ImagePlaceholder
-                    src={MISION_FOTOS.principal.src}
-                    alt={MISION_FOTOS.principal.alt}
-                    aspectRatio="square"
-                    label={MISION_FOTOS.principal.label}
-                    recommendedSize={MISION_FOTOS.principal.recommendedSize}
-                    accentColor={MISION_FOTOS.principal.accentColor}
-                  />
-                </div>
+            {/* Foto secundaria (abajo a la izquierda, superpuesta escalonadamente detrás) */}
+            <div className="relative z-0 -mt-[42%] w-[52%] sm:-mt-[40%] sm:w-[50%]">
+              <div className="rounded-2xl bg-white p-1.5 shadow-[0_14px_34px_rgba(21,36,65,0.10)] ring-1 ring-slate-100">
+                <ImagePlaceholder
+                  src={MISION_FOTOS.secundaria.src}
+                  alt={MISION_FOTOS.secundaria.alt}
+                  aspectRatio="portrait"
+                  label={MISION_FOTOS.secundaria.label}
+                  recommendedSize={MISION_FOTOS.secundaria.recommendedSize}
+                  accentColor={MISION_FOTOS.secundaria.accentColor}
+                />
               </div>
+            </div>
 
-              {/* Tarjeta azul superpuesta en la intersección inferior (estilo badge de confianza) */}
-              <div className="relative z-20 col-start-6 col-span-7 row-start-1 self-end mb-4 -ml-2 sm:col-span-6 sm:mb-7 sm:-ml-3">
-                <div className="rounded-xl bg-blue px-5 py-4 text-white shadow-[0_16px_32px_rgba(0,129,204,0.34)] sm:px-6 sm:py-5">
-                  {tieneAnios ? (
-                    <>
-                      <p className="font-heading text-3xl font-extrabold leading-none text-white sm:text-4xl">
-                        {COLEGIO.aniosExperiencia}
-                      </p>
-                      <p className="mt-1.5 font-heading text-sm font-bold leading-snug text-white/95 sm:text-base">
-                        años de experiencia
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="font-heading text-3xl font-extrabold leading-none text-white sm:text-4xl">
-                        3 niveles
-                      </p>
-                      <p className="mt-1.5 font-heading text-sm font-bold leading-snug text-white/95 sm:text-base">
-                        Maternal, Preescolar y Primaria
-                      </p>
-                    </>
-                  )}
-                </div>
+            {/* Tarjeta azul superpuesta en la intersección inferior (idéntica a la referencia) */}
+            <div className="absolute bottom-6 right-2 z-20 w-[56%] max-w-[290px] sm:bottom-10 sm:right-4">
+              <div className="rounded-xl bg-blue px-5 py-4 text-white shadow-[0_18px_36px_rgba(0,129,204,0.34)] sm:px-7 sm:py-6">
+                {tieneAnios ? (
+                  <>
+                    <p className="font-heading text-3xl font-extrabold leading-none text-white sm:text-4xl">
+                      {COLEGIO.aniosExperiencia}
+                    </p>
+                    <p className="mt-1.5 font-heading text-sm font-bold leading-snug text-white/95 sm:text-base">
+                      años de experiencia
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-heading text-3xl font-extrabold leading-none text-white sm:text-4xl">
+                      3 niveles
+                    </p>
+                    <p className="mt-1.5 font-heading text-sm font-bold leading-snug text-white/95 sm:text-base">
+                      Maternal, Preescolar y Primaria
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -95,7 +93,7 @@ export function MissionShowcase() {
             {COLEGIO.filosofia.mision}
           </p>
 
-          {/* Dos pilares complementarios lado a lado (espejo visual de la referencia) */}
+          {/* Dos pilares complementarios lado a lado */}
           <div className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2">
             {MISION_DESTACADOS.map((item, idx) => (
               <div key={item.titulo} className="flex flex-col items-start">

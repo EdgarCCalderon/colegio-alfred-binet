@@ -78,7 +78,7 @@ export function OfferShowcase() {
               <Link
                 key={card.id}
                 href={card.href}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface shadow-[0_14px_34px_rgba(21,36,65,0.10)] ring-1 ring-slate-200/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(21,36,65,0.16)] sm:aspect-[16/11]"
+                className="group relative block aspect-[4/3] min-h-[300px] w-full overflow-hidden rounded-2xl bg-surface shadow-[0_14px_34px_rgba(21,36,65,0.10)] ring-1 ring-slate-200/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(21,36,65,0.16)] sm:aspect-[16/11] sm:min-h-[340px]"
               >
                 {/* Fondo: Fotografía real o guía visual limpia en la zona libre derecha */}
                 {hasPhoto ? (
